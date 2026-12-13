@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "IpPanel (Package)": {
+      "commandName": "MsixPackage",
+      "doNotLaunchApp": true
+    },
+    "IpPanel (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

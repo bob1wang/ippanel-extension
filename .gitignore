@@ -1,0 +1,20 @@
+# .NET 构建产物
+bin/
+obj/
+*.pdb
+*.user
+*.suo
+
+# Visual Studio / Rider
+.vs/
+.idea/
+
+# MSIX 打包产物
+AppPackages/
+*.msix
+*.msixbundle
+*.appx
+*.appxbundle
+
+# 发布中间产物
+publish/
