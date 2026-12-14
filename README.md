@@ -10,6 +10,7 @@
   - 网络地址变化（`NetworkChange.NetworkAddressChanged`）后 5 秒防抖，触发一次全量探测；
   - `PeriodicTimer` 每 15 分钟兜底轮询一次；
   - 手动、网络变化、周期三路并发时防重入，只跑一轮。
+- **Dock 条目复用**：刷新时三条常驻条目对象一次性建好、长期复用，只更新 Title/Subtitle 文本；后台线程不对内部列表做移除/插入，规避并发重排竞态。
 - **取址方式**：
   - 内网：UDP 出口探测（`UdpClient.Connect("8.8.8.8", 53)`，不实际发包、不走 HTTP 代理）取首选出口 IPv4，再匹配对应网卡名与默认网关；
   - 公网：`HttpClient` 沿用系统代理访问 `https://api.ipify.org`（UA `IpPanel/0.1`，超时 8 秒）。公网结果依赖系统代理处于开启状态。
