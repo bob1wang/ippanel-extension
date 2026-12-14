@@ -49,6 +49,7 @@ internal sealed partial class IpPanelDockBand : WrappedDockItem
             _publicItem.Title = snapshot.Public ?? "—";
             _adapterItem.Title = snapshot.AdapterName ?? "—";
             _adapterItem.Subtitle = $"网关 {gateway}";
+            DiagLog.Write($"DockBand apply: Local={_localItem.Title}, Public={_publicItem.Title}, Adapter={_adapterItem.Title}");
         }
     }
 }

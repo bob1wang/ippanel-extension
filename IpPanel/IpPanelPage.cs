@@ -21,6 +21,7 @@ internal sealed partial class IpPanelPage : ListPage
 
     private void OnSnapshotUpdated()
     {
+        DiagLog.Write("Page OnSnapshotUpdated -> RaiseItemsChanged");
         // 快照变更后通知宿主重拉 GetItems()，页面条目就地刷新。
         RaiseItemsChanged();
     }

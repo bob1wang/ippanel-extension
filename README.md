@@ -8,7 +8,7 @@
 - **主命令面板**：内网、公网、网卡与网关、手动 Refresh 四项；公网不可用时在副标题标注错误类型。
 - **自动刷新**：
   - 网络地址变化（`NetworkChange.NetworkAddressChanged`）后 5 秒防抖，触发一次全量探测；
-  - `PeriodicTimer` 每 15 分钟兜底轮询一次；
+  - `PeriodicTimer` 每 5 分钟兜底轮询一次（代理节点切换不触发本机网络事件，靠这一轮跟上出口变化）；
   - 手动、网络变化、周期三路并发时防重入，只跑一轮。
 - **Dock 条目复用**：刷新时三条常驻条目对象一次性建好、长期复用，只更新 Title/Subtitle 文本；后台线程不对内部列表做移除/插入，规避并发重排竞态。
 - **取址方式**：
@@ -61,6 +61,7 @@ IpPanel/
   Services/
     IpState.cs              # 共享状态 + 自动刷新调度
     AddressProbe.cs         # 内网 / 公网取址
+    DiagLog.cs              # 诊断日志（追加到 %TEMP%\ippanel.log）
   Properties/
   Public/
   Assets/
